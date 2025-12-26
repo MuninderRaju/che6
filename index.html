@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Chemistry Mock Test - Part 6</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fafafa; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #37474f, #546e7a); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #cfd8dc; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #b0bec5; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #37474f; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #eceff1; border-color: #37474f; }
+        #submit-btn { width: 100%; padding: 15px; background: #37474f; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #37474f; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #37474f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Chemistry Paper-2: Part 6</h1>
+        <p>Metallurgy & Carbon Compounds (లోహశాస్త్రం, కర్బన రసాయన శాస్త్రం) - Bilingual Test</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #263238; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The rocky impurities present in an ore are called: | ఖనిజంతో కలిసుండే రాతి మలినాలను ఏమంటారు?", options: ["Flux | ఫ్లక్స్", "Slag | స్లాగ్", "Gangue | గాంగ్", "Metal"], correct: 2 },
+        { q: "2. Which of the following is an ore of Aluminium? | క్రింది వాటిలో అల్యూమినియం యొక్క ఖనిజం ఏది?", options: ["Hematite | హెమటైట్", "Bauxite | బాక్సైట్", "Galena | గెలీనా", "Magnetite"], correct: 1 },
+        { q: "3. The process of heating the ore in the presence of excess air is: | గాలి సమక్షంలో ఖనిజాన్ని వేడి చేసే ప్రక్రియ ఏది?", options: ["Calcination | భర్జనం", "Roasting | రోస్టింగ్", "Smelting | స్మెల్టింగ్", "Reduction"], correct: 1 },
+        { q: "4. Carbon has the unique ability to form long chains, called: | కార్బన్ గొలుసుల వలె ఏర్పడే ప్రత్యేక స్వభావాన్ని ఏమంటారు?", options: ["Allotropy | బహురూపకత", "Catenation | కాటనేషన్", "Isomerism", "Homology"], correct: 1 },
+        { q: "5. Which allotrope of carbon is the hardest natural substance? | కార్బన్ యొక్క ఏ బహురూపం అత్యంత కఠినమైనది?", options: ["Graphite | గ్రాఫైట్", "Diamond | వజ్రం", "Fullerene | పుల్లరీన్", "Coal"], correct: 1 },
+        { q: "6. Froth Floatation process is used for the concentration of: | ఫ్రోత్ ఫ్లోటేషన్ పద్ధతిని ఏ ఖనిజాల కోసం వాడతారు?", options: ["Oxide ores | ఆక్సైడ్ ఖనిజాలు", "Sulphide ores | సల్ఫైడ్ ఖనిజాలు", "Carbonate ores", "Nitrate ores"], correct: 1 },
+        { q: "7. Which hydrocarbon is the simplest member of the Alkanes? | ఆల్కేన్లలో అత్యంత సరళమైన హైడ్రోకార్బన్ ఏది?", options: ["Ethane", "Methane | మీథేన్", "Propane", "Butane"], correct: 1 },
+        { q: "8. Graphite is a good conductor of electricity due to: | గ్రాఫైట్ మంచి విద్యుత్ వాహకం కావడానికి కారణం:", options: ["High density", "Free electrons | స్వేచ్ఛా ఎలక్ట్రాన్లు", "Strong bonds", "None"], correct: 1 },
+        { q: "9. The ore of Lead (Pb) is: | సీసం (Lead) యొక్క ఖనిజం ఏది?", options: ["Magnetite", "Bauxite", "Galena | గెలీనా", "Cinnabar"], correct: 2 },
+        { q: "10. Cinnabar is an ore of which metal? | సిన్నబార్ ఏ లోహం యొక్క ఖనిజం?", options: ["Copper", "Mercury | పాదరసం", "Zinc", "Iron"], correct: 1 },
+        { q: "11. Saturated hydrocarbons are also called: | సంతృప్త హైడ్రోకార్బన్లను ఏమని పిలుస్తారు?", options: ["Alkenes", "Alkanes | ఆల్కేన్లు", "Alkynes", "Benzene"], correct: 1 },
+        { q: "12. Functional group present in Alcohols is: | ఆల్కహాల్ లలో ఉండే ప్రమేయ సమూహం ఏది?", options: ["-CHO", "-COOH", "-OH | -OH", "-CO-"], correct: 2 },
+        { q: "13. The process of self-linking of carbon atoms is: | కార్బన్ పరమాణువులు తమతో తాము బంధాలను ఏర్పరుచుకోవడాన్ని ఏమంటారు?", options: ["Catenation | కాటనేషన్", "Allotropy", "Isomerism", "Oxidation"], correct: 0 },
+        { q: "14. Hematite is an ore of: | హెమటైట్ దేని ఖనిజం?", options: ["Aluminum", "Iron | ఇనుము", "Copper", "Gold"], correct: 1 },
+        { q: "15. Which gas is known as Marsh gas? | ఏ వాయువును మార్ష్ గ్యాస్ అని పిలుస్తారు?", options: ["Oxygen", "Methane | మీథేన్", "Nitrogen", "Hydrogen"], correct: 1 },
+        { q: "16. Magnetic separation is used for which ore? | అయస్కాంత వేర్పాటు పద్ధతి ఏ ఖనిజానికి వాడతారు?", options: ["Bauxite", "Magnetite | మెగ్నటైట్", "Cinnabar", "Galena"], correct: 1 },
+        { q: "17. Unsaturated hydrocarbons contain: | అసంతృప్త హైడ్రోకార్బన్లలో ఏ బంధాలు ఉంటాయి?", options: ["Single bonds only", "Double or Triple bonds | ద్వి లేదా త్రి బంధాలు", "Ionic bonds", "None"], correct: 1 },
+        { q: "18. C60 Buckminsterfullerene shape is like a: | బక్ మినిస్టర్ పుల్లరీన్ ఆకారం దేనిలా ఉంటుంది?", options: ["Cube", "Football | ఫుట్ బాల్", "Rod", "Ring"], correct: 1 },
+        { q: "19. Vinegar contains which acid? | వెనిగర్ లో ఉండే ఆమ్లం ఏది?", options: ["Citric acid", "Acetic acid (Ethanoic acid) | ఎసిటిక్ ఆమ్లం", "Formic acid", "Lactic acid"], correct: 1 },
+        { q: "20. The reduction of a metal oxide with carbon is: | కార్బన్ తో లోహ ఆక్సైడ్ ను క్షయకరణం చేసే ప్రక్రియ:", options: ["Roasting", "Smelting | స్మెల్టింగ్", "Calcination", "Refining"], correct: 1 },
+        { q: "21. General formula of Alkanes is: | ఆల్కేన్ల సాధారణ సూత్రం ఏది?", options: ["CnH2n", "CnH2n+2 | CnH2n+2", "CnH2n-2", "CnHn"], correct: 1 },
+        { q: "22. Which metal is extracted by electrolysis of its molten ore? | ఏ లోహాన్ని విద్యుత్ విశ్లేషణ ద్వారా సంగ్రహిస్తారు?", options: ["Iron", "Aluminum | అల్యూమినియం", "Silver", "Gold"], correct: 1 },
+        { q: "23. Diamond has a ____ structure. | వజ్రం ఎటువంటి నిర్మాణాన్ని కలిగి ఉంటుంది?", options: ["Layered", "3D Tetrahedral | త్రిమితీయ టెట్రాహైడ్రల్", "Linear", "Planar"], correct: 1 },
+        { q: "24. Functional group -COOH represents: | -COOH ప్రమేయ సమూహం దేనిని సూచిస్తుంది?", options: ["Aldehyde", "Carboxylic acid | కార్బాక్సిలిక్ ఆమ్లం", "Ketone", "Ether"], correct: 1 },
+        { q: "25. Thermite process is used for: | థెర్మైట్ ప్రక్రియను దేనికోసం వాడతారు?", options: ["Plating", "Welding railway tracks | రైలు పట్టాల వెల్డింగ్", "Cleaning", "Extraction of copper"], correct: 1 },
+        { q: "26. Isomers have the same: | ఐసోమర్లలో ఏది సమానంగా ఉంటుంది?", options: ["Structural formula", "Molecular formula | అణు సూత్రం", "Physical properties", "None"], correct: 1 },
+        { q: "27. Copper glance is an ore of: | కాపర్ గ్లాన్స్ దేని ఖనిజం?", options: ["Mercury", "Copper | రాగి", "Iron", "Zinc"], correct: 1 },
+        { q: "28. Functional group of Aldehydes is: | ఆల్డిహైడ్ల ప్రమేయ సమూహం ఏది?", options: ["-OH", "-CHO | -CHO", "-COOH", "-CO-"], correct: 1 },
+        { q: "29. Brass is an alloy of: | ఇత్తడి (Brass) వేటి మిశ్రమం?", options: ["Copper & Tin", "Copper & Zinc | రాగి మరియు జింక్", "Lead & Tin", "None"], correct: 1 },
+        { q: "30. Carbon compounds are generally: | కర్బన సమ్మేళనాలు సాధారణంగా ఎలా ఉంటాయి?", options: ["Ionic", "Covalent | సమయోజనీయ", "Metallic", "Coordinated"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
